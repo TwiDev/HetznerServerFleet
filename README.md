@@ -11,7 +11,6 @@
 
 *From the infrastructure of SNK France, a Minecraft server with 50,000 unique players, developed from 2021 to 2025*
 
-[![Build](https://github.com/TwiDev/mc-cloud-nodes/actions/workflows/build.yml/badge.svg)](https://github.com/TwiDev/mc-cloud-nodes/actions/workflows/build.yml)
 ![Java 17](https://img.shields.io/badge/Java-17-b3151d)
 ![Hetzner Cloud](https://img.shields.io/badge/Hetzner-Cloud-d50c2d)
 
@@ -52,7 +51,7 @@ What players saw was a game. Behind it, there was a distributed system to design
 
 ### My role
 
-I am [TwiDev](https://github.com/TwiDev), a backend and infrastructure developer working mostly in Java. I was administrator and lead developer of SNK France from 2021 to 2025.
+I am [TwiDev](https://github.com/TwiDev), a backend and infrastructure developer working mostly in Java. **I was administrator and lead developer** of SNK France from 2021 to 2025.
 
 ### The infrastructure
 
