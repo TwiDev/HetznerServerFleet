@@ -1,0 +1,20 @@
+# Build
+target/
+dependency-reduced-pom.xml
+
+# Local configuration and secrets
+.env
+dynamix.properties
+
+# Logs
+logs/
+*.log
+
+# IDE and OS
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store

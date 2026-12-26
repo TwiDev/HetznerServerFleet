@@ -1,0 +1,81 @@
+#cloud-config
+ssh_pwauth: false
+package_update: true
+packages:
+  - ufw
+  - curl
+  - ca-certificates
+  - openjdk-17-jdk
+  - screen
+write_files:
+  - path: /run/dynamix/0-99-dynamix.conf
+    owner: root:root
+    permissions: '0600'
+    content: |
+      net.ipv4.ip_forward = 1
+  - path: /run/dynamix/1-redis.sources
+    owner: root:root
+    permissions: '0600'
+    content: |
+      Types: deb
+      URIs: https://packages.redis.io/deb
+      Suites: bookworm
+      Components: main
+      Signed-By: /usr/share/keyrings/redis.asc
+  - path: /run/dynamix/2-replica.conf
+    owner: root:root
+    permissions: '0600'
+    content: |
+      replicaof 192.168.2.1 6379
+      masterauth test-password
+      requirepass test-password
+runcmd:
+
+  # Stop at the first error
+  - [set, -e]
+
+  # Tunnel to the master
+  - [install, -D, --owner=root, --group=root, --mode=0644, /run/dynamix/0-99-dynamix.conf, /etc/sysctl.d/99-dynamix.conf]
+  - [sysctl, --load=/etc/sysctl.d/99-dynamix.conf]
+  - [ip, tunnel, add, gre1, mode, gre, remote, 203.0.113.10, local, 0.0.0.0, ttl, '255']
+  - [ip, addr, add, 192.168.2.2/30, dev, gre1]
+  - [ip, link, set, dev, gre1, up]
+
+  # Firewall
+  - [ufw, default, allow, outgoing]
+  - [ufw, default, deny, incoming]
+  - [ufw, allow, 22/tcp]
+  - [ufw, allow, proto, gre, from, 203.0.113.10]
+  - [ufw, allow, in, 'on', gre1]
+  - [ufw, allow, out, 'on', gre1]
+  - [ufw, --force, enable]
+
+  # Redis replica
+  - [curl, --fail, --silent, --show-error, --location, --proto, =https, --output, /usr/share/keyrings/redis.asc, 'https://packages.redis.io/gpg']
+  - [install, -D, --owner=root, --group=root, --mode=0644, /run/dynamix/1-redis.sources, /etc/apt/sources.list.d/redis.sources]
+  - [env, DEBIAN_FRONTEND=noninteractive, apt-get, update]
+  - [env, DEBIAN_FRONTEND=noninteractive, apt-get, install, --yes, redis]
+  - [install, -D, --owner=redis, --group=redis, --mode=0600, /run/dynamix/2-replica.conf, /etc/redis/replica.conf]
+  - [sed, --in-place, $a include /etc/redis/replica.conf, /etc/redis/redis.conf]
+  - [systemctl, enable, redis-server]
+  - [systemctl, restart, redis-server]
+
+  # Node files
+  - [mkdir, --parents, /mnt/dynamix]
+  - [mount, --options, ro, /dev/disk/by-id/scsi-0HC_Volume_42, /mnt/dynamix]
+  - [cp, --recursive, --target-directory=/root, /mnt/dynamix/dyna]
+  - [cp, --recursive, --target-directory=/root, /mnt/dynamix/snk]
+  - [cp, --recursive, --target-directory=/home, /mnt/dynamix/data]
+  - [umount, /mnt/dynamix]
+
+  # Settings of this node
+  - [sed, --in-place, s/%dyna_ip%/192.168.2.2/g; s/%dyna_node%/Node-2/g; s/%dyna_memory%/7000/g; s/%master_ip%/192.168.2.1/g, /root/dyna/config.json, /root/dyna/modules/CloudNet-Database-MySQL/config.json, /home/data/redis.properties, /home/data/sql.properties]
+  - [sed, --in-place, s/192\.168\.123\.1/192.168.2.1/g, /root/dyna/local/templates/Global/server/plugins/SwiftLogin/backend_configuration.yml]
+
+  # CloudNet
+  - [env, --chdir=/root/dyna, screen, -d, -m, -S, CloudNet, java, '-XX:+UseG1GC', '-XX:MaxGCPauseMillis=50', -Dfile.encoding=UTF-8, -Xms256M, -Xmx456M, -jar, launcher.jar]
+  - [sleep, '8']
+  - [screen, -S, CloudNet, -X, stuff, "create by World 1 node=Node-2 --start\n"]
+
+  # Clean-up
+  - [rm, --recursive, /run/dynamix]
