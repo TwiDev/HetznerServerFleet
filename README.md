@@ -433,14 +433,7 @@ src/main/java/fr/twidev/dynamix
 ## About this release
 
 Dynamix was one of the later parts of the SNK France infrastructure, first run in December 2024. Before publication, the
-code was reviewed and largely restructured, so it is not the exact code that ran in production:
-
-- every credential and address of the real infrastructure was removed, and the Git history starts from scratch;
-- the main class and the server manager were split into small components with a single job;
-- the first boot script, a YAML file filled in by text replacement, became the Java API described above;
-- bugs were fixed: deleted servers were never detected, the volume was used while still locked, a failed creation left
-  a paid server behind, and NAT rules were never removed;
-- tests were added.
+code was reviewed 
 
 ## Credits
 
