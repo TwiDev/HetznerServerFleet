@@ -10,6 +10,7 @@
 **Adds machines to a Minecraft network with one command, and gives them back with another**
 
 *From the infrastructure of SNK France, a Minecraft server with 50,000 unique players, developed from 2021 to 2025*
+
 > [!NOTE]
 > This is an archive of SNK France (2021–2025) where I was lead developer (2021–2025).
 > It is published as is and no longer maintained: issues and pull requests are not monitored.
