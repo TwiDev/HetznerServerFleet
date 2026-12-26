@@ -19,6 +19,7 @@
 [About this release](#about-this-release)
 
 </div>
+
 > [!NOTE]
 > This is an archive of SNK France (2021–2025) where I was lead developer (2021–2025).
 > It is published as is and no longer maintained: issues and pull requests are not monitored.
