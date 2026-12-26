@@ -7,13 +7,13 @@
 
 # Minecraft Cloud Nodes
 
-**Adds machines to a Minecraft network with one command, and gives them back with another**
-
-*From the infrastructure of SNK France, a Minecraft server with 50,000 unique players, developed from 2021 to 2025*
-
 > [!NOTE]
 > This is an archive of SNK France (2021–2025) where I was lead developer (2021–2025).
 > It is published as is and no longer maintained: issues and pull requests are not monitored.
+
+**Adds machines to a Minecraft network with one command, and gives them back with another**
+
+*From the infrastructure of SNK France, a Minecraft server with 50,000 unique players, developed from 2021 to 2025*
 
 ![Java 17](https://img.shields.io/badge/Java-17-b3151d)
 ![Hetzner Cloud](https://img.shields.io/badge/Hetzner-Cloud-d50c2d)
