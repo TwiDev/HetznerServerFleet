@@ -1,3 +1,7 @@
+> [!NOTE]
+> This is an archive of SNK France (2021–2025) where I was lead developer (2021–2025).
+> It is published as is and no longer maintained: issues and pull requests are not monitored.
+
 <div align="center">
 
 <picture>
@@ -6,10 +10,6 @@
 </picture>
 
 # Minecraft Cloud Nodes
-
-> [!NOTE]
-> This is an archive of SNK France (2021–2025) where I was lead developer (2021–2025).
-> It is published as is and no longer maintained: issues and pull requests are not monitored.
 
 **Adds machines to a Minecraft network with one command, and gives them back with another**
 
